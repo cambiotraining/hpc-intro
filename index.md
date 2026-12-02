@@ -67,5 +67,7 @@ If you think you should be added as an author, please get in touch with us.
 <!-- if there are no acknowledgements we can delete this section -->
 
 - Thanks to Qi Wang (Department of Plant Sciences, University of Cambridge) for constructive feedback and ideas in the early iterations of this course.
-- Thanks to [@Alylaxy](https://github.com/Alylaxy) for his pull requests to the repo ([#34](https://github.com/cambiotraining/hpc-intro/pull/34)).
 - Thanks to the [HPC Carpentry](https://www.hpc-carpentry.org/index.html) community for developing similar content.
+- Many thanks to the following contributors for taking the time to send us a pull request:
+  - João Pedro ([@Alylaxy](https://github.com/Alylaxy)) - [#34](https://github.com/cambiotraining/hpc-intro/pull/34)
+  - Tim Wickberg ([@wickberg](https://github.com/wickberg)) - [#72](https://github.com/cambiotraining/hpc-intro/pull/72)
