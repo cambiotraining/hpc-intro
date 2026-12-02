@@ -1,5 +1,5 @@
 ---
-pagetitle: "HPC SLURM"
+pagetitle: "HPC Slurm"
 ---
 
 # Software Management
@@ -93,11 +93,11 @@ mamba activate cowpy
 ```
 
 An important note when working on a HPC is that you need to **add some Mamba configuration commands before activating the environment**.
-This would be our SLURM script:
+This would be our Slurm script:
 
 ```bash
 #!/bin/bash
-#SBATCH ... SLURM options here ...
+#SBATCH ... Slurm options here ...
 
 # Always add these two commands when using mamba
 eval "$(conda shell.bash hook)"
@@ -109,7 +109,7 @@ mamba activate cowpy
 # the rest of your code...
 ```
 
-This is because when we submit jobs to SLURM the jobs will start in a non-interactive shell, and `mamba` doesn't get automatically set.
+This is because when we submit jobs to Slurm the jobs will start in a non-interactive shell, and `mamba` doesn't get automatically set.
 Running the commands shown will ensure `mamba activate` works as expected.
 
 ::: {.callout-note}
@@ -207,7 +207,7 @@ In summary:
 Typically, Singularity is pre-installed on HPC servers by the system administrators, and **we recommend that you use the version installed by your system admins**.
 
 Although it is possible to install it yourself (e.g. with Mamba), we have found this to be a less reliable way to setup *Singularity* on a HPC.
-This is because it requires further configuration to interact with the filesystem (in particular as we submit jobs to SLURM).
+This is because it requires further configuration to interact with the filesystem (in particular as we submit jobs to Slurm).
 
 ### Singularity images
 
@@ -262,7 +262,7 @@ We have a file with the *Drosophila* genome in `data/genome/drosophila_genome.fa
 2. Open the script in `job_scripts/drosophila_genome_indexing.sh` and:
    - Fix your username in the `#SBATCH -D` option.
    - Load the Bowtie2 module.
-3. Submit the script to SLURM using `sbatch`, check it's progress, and whether it ran successfully.
+3. Submit the script to Slurm using `sbatch`, check it's progress, and whether it ran successfully.
    Upon successful completion, you should get a directory `results/drosophila/genome/` with several files inside it.
 
 ::::::: {.callout-answer}
@@ -361,7 +361,7 @@ The python script has two package dependencies: **NumPy** and **Matplotlib**:
 2. Open the script in `job_scripts/turing_model.sh` and:
    - Fix your username in the `#SBATCH -D` option.
    - Load the NumPy and Matplotlib modules you found in the previous step.
-3. Submit the script to SLURM using `sbatch`, check it's progress, and whether it ran successfully.
+3. Submit the script to Slurm using `sbatch`, check it's progress, and whether it ran successfully.
    Upon successful completion, you should get a directory `results/turing` with an image file inside it.
 
 ::::::: {.callout-note collapse=true}
@@ -488,7 +488,7 @@ singularity run images/seqkit-2.8.0.sif seqkit --help
 
 This prints the help documentation of the SeqKit software, confirming that our image is working and contains the intended software.
 
-We are ready to run our analysis, and so we modify the SLURM submission script to include our intended command inside it:
+We are ready to run our analysis, and so we modify the Slurm submission script to include our intended command inside it:
 
 ```bash
 #!/bin/bash

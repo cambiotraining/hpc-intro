@@ -1,5 +1,5 @@
 ---
-pagetitle: "HPC SLURM"
+pagetitle: "HPC Slurm"
 ---
 
 # HPC Introduction
@@ -104,7 +104,7 @@ In this case we would want to submit several jobs, requesting several CPU cores 
 ::: {.callout-note}
 **Job Schedulers**
 
-There are many job scheduler programs available, in this course we will cover one called **SLURM**, but other common ones include [_LSF_](https://en.wikipedia.org/wiki/Platform_LSF), [_PBS_](https://en.wikipedia.org/wiki/Portable_Batch_System), [_HT Condor_](https://en.wikipedia.org/wiki/HTCondor), among others.
+There are many job scheduler programs available, in this course we will cover one called **Slurm**, but other common ones include [_LSF_](https://en.wikipedia.org/wiki/Platform_LSF), [_PBS_](https://en.wikipedia.org/wiki/Portable_Batch_System), [_HT Condor_](https://en.wikipedia.org/wiki/HTCondor), among others.
 :::
 
 ### Filesystem

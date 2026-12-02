@@ -43,7 +43,7 @@ for day in range(1, days+1):
   # print a progress message
   if day % 10 == 0:
     print(f"Day {day}...")
-    # time.sleep(5) # make it run longer for demo purposes on SLURM
+    # time.sleep(5) # make it run longer for demo purposes on Slurm
 
 # Create and write results to a CSV file
 csv_data = list(zip(range(1, days+1), infected, susceptible, recovered))
