@@ -31,7 +31,7 @@ Note that this priority dynamically changes all the time, as jobs are submitted 
 For example, a job requesting many resources may start with a low priority, but the longer it waits in the queue, the more its priority increases.
 
 In these materials we will cover a job scheduler called **Slurm**, however the way this scheduler works is very similar to other schedulers.
-The specific commands may differ, but the functionality is the same (see [this document](https://slurm.schedmd.com/rosetta.pdf) for matching commands to other job sheculers).
+The specific commands may differ, but the functionality is the same (see [this document](https://slurm.schedmd.com/rosetta.pdf) for matching commands to other job schedulers).
 
 ## Submitting a Job with Slurm
 
