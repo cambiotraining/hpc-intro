@@ -1,7 +1,3 @@
----
-pagetitle: "HPC Slurm"
----
-
 # Remote Work
 
 ::: {.callout-tip}

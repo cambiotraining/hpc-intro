@@ -1,7 +1,3 @@
----
-pagetitle: "HPC Slurm"
----
-
 # Software Management
 
 ::: {.callout-tip}

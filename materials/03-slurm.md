@@ -1,7 +1,3 @@
----
-pagetitle: "HPC Slurm"
----
-
 # Slurm Scheduler
 
 ::: {.callout-tip}

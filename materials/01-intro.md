@@ -1,7 +1,3 @@
----
-pagetitle: "HPC Slurm"
----
-
 # HPC Introduction
 
 ::: {.callout-tip}
@@ -166,7 +162,7 @@ Option B:
 
 ```
 /home/user/software/                # python packages
-/scratch/user/project_name/data/    # image files 
+/scratch/user/project_name/data/    # image files
 /scratch/user/project_name/scripts/ # analysis script
 ```
 

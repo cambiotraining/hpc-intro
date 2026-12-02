@@ -1,7 +1,3 @@
----
-pagetitle: "HPC Slurm"
----
-
 # Job Paralellisation
 
 ::: {.callout-tip}

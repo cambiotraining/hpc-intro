@@ -1,7 +1,3 @@
----
-pagetitle: "HPC Slurm"
----
-
 # File Transfer
 
 ::: {.callout-tip}

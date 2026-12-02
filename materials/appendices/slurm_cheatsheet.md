@@ -1,7 +1,3 @@
----
-pagetitle: "HPC Slurm"
----
-
 # Slurm Quick Reference Guide {.unnumbered}
 
 This page summarises the most relevant information to work with the HPC, to be used as a quick-reference guide.
