@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# This is not submitted to SLURM!
+# This is not submitted to Slurm!
 # These are the sbatch commands we are using to submit our jobs
 
 # first two tasks of our pipeline - none have dependencies

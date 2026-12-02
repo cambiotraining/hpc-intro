@@ -55,7 +55,7 @@ book:
         href: https://genomic.social/@BioInfoCambs
       - text: "{{< iconify mdi web size=lg title='CCRIT Website' >}}"
         href: https://bioinfotraining.bio.cam.ac.uk/
-    title: "Working on HPC Clusters using SLURM"
+    title: "Working on HPC Clusters using Slurm"
   chapters:
     - part: "Welcome"
       chapters:

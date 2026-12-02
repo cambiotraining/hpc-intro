@@ -1,5 +1,5 @@
 ---
-pagetitle: "HPC SLURM"
+pagetitle: "HPC Slurm"
 ---
 
 # Job Dependencies
@@ -24,9 +24,9 @@ script1.sh ----> script2.sh ----> script3.sh
 
 where each script is taking as input the result from the previous script.
 
-We may want to submit all these scripts to SLURM simultaneously, but making sure that script2 only starts after script1 finishes (successfully, without error) and, in turn, script3 only starts after script2 finishes (also successfully).
+We may want to submit all these scripts to Slurm simultaneously, but making sure that script2 only starts after script1 finishes (successfully, without error) and, in turn, script3 only starts after script2 finishes (also successfully).
 
-We can achieve this kind of job dependency using the SLURM option `--dependency`.
+We can achieve this kind of job dependency using the Slurm option `--dependency`.
 There are several types of dependencies that can be used, some common ones being:
 
   | syntax                                     | the job starts after...                                  |
@@ -127,7 +127,7 @@ If you're working with one of these software, check their documentation.
 
 Alternatively, if you are writing your own programs that require very long running times (e.g. a long simulation), consider including a checkpoint procedure, so you can resume the job if it fails.
 
-Let's consider the example in `dependency/notok`, where we have a SLURM script called `task_with_checkpoints.sh`.
+Let's consider the example in `dependency/notok`, where we have a Slurm script called `task_with_checkpoints.sh`.
 Let's say that we were limited to a maximum of 1 minute per job and that our script requires around 2.5 minutes to run (of course these are ridiculously short times, but we're only using to exemplify its use).
 
 Fortunately, the person that wrote this program implemented a checkpoint system, so that our job resumes from the checkpoint, rather than from the beginning.
@@ -151,7 +151,7 @@ echo "Submitted job ${run3_id} with afternotok:${run2_id}"
 # we could continue submitting more... but we should stop after some time
 ```
 
-In this case, we are always submitting the same script to SLURM, but each time we only run it if the previous iteration failed.
+In this case, we are always submitting the same script to Slurm, but each time we only run it if the previous iteration failed.
 Because our script performs checkpoint-and-resume, we can be sure that our task will complete after 3 whole runs.
 
 Sometimes you don't know how many runs you will need for your job to complete.
@@ -168,13 +168,13 @@ Let's consider the example in the `dependency/singleton` folder.
 We have `task1` and `task2`, which have no dependencies.
 However, `task3` depends on both of the previous tasks to have completed (it requires both their outputs to generate its own result file).
 
-In this case, we add `-J JOB-NAME-OF-YOUR-CHOICE` to each of these 3 SLURM scripts.
+In this case, we add `-J JOB-NAME-OF-YOUR-CHOICE` to each of these 3 Slurm scripts.
 Furthermore, to the `tast3.sh` script we add `--dependency singleton`, to indicate that we only want this job to start once all the other jobs *with the same name* have completed.
 
 ::: {.callout-note}
 #### Building complex pipelines
 
-Although SLURM's `--dependency` feature can be very powerful, it can be somewhat restrictive to build very large and complex pipelines.
+Although Slurm's `--dependency` feature can be very powerful, it can be somewhat restrictive to build very large and complex pipelines.
 Instead, you may wish to build pipelines using dedicated **workflow management software** that can work with any type of job scheduler or even just on a single server (like your local computer).
 
 There are several workflow management languages available, with two of the most popular ones being [**_Snakemake_**](https://snakemake.readthedocs.io/en/stable/) and [**_Nextflow_**](https://www.nextflow.io/).
@@ -197,11 +197,11 @@ We have two scripts:
 2. `analysis_scripts/epi_plotter.py` takes as input an arbitrary number of CSV files from the previous script and produces a plot, as shown below.
 
 Because the simulations are stochastic, we want to run a set of 10 simulations and then make a plot with the output from all of them, to get a sense of the variation across simulation replicates.
-We already prepared two SLURM submission scripts for this: `job_scripts/simulate_sir.sh` and `job_scripts/plot_sir.sh`.
+We already prepared two Slurm submission scripts for this: `job_scripts/simulate_sir.sh` and `job_scripts/plot_sir.sh`.
 Your tasks are to:
 
 - Correct the scripts where the word "FIXME" appears.
-- Submit both scripts to SLURM, ensuring that the second script (`job_scripts/plot_sir.sh`) uses the first one as a dependency.
+- Submit both scripts to Slurm, ensuring that the second script (`job_scripts/plot_sir.sh`) uses the first one as a dependency.
   Note that the first script is actually submitting a _job array_, so make sure you set your dependency taking that into account.
 
 
@@ -261,7 +261,7 @@ The two key SBATCH options are `-J sir_simulations` (which would match the job n
 #### Key Points
 
 - Job dependencies can be used to sequentially run different steps of a pipeline.
-- The `--dependency` feature of SLURM can be used in different ways:
+- The `--dependency` feature of Slurm can be used in different ways:
   - `--dependency=afterok:JOBID` starts a job after a previous job with the specified ID finishes successfully (no error).
   - `--dependency=afternotok:JOBID` starts a job if the specified job failed.
     This is useful for long-running tasks that have a "checkpoint-and-resume" feature.

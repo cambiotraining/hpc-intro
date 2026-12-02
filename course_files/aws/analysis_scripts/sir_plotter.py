@@ -44,7 +44,7 @@ plt.grid(True)
 plt.savefig(args.out)
 plt.close()  # Close the plot window
 
-# For demo purposes on SLURM sleep for 1 min
+# For demo purposes on Slurm sleep for 1 min
 # time.sleep(60)
 
 # Message

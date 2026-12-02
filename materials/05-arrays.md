@@ -1,5 +1,5 @@
 ---
-pagetitle: "HPC SLURM"
+pagetitle: "HPC Slurm"
 ---
 
 # Job Paralellisation
@@ -8,7 +8,7 @@ pagetitle: "HPC SLURM"
 #### Learning Objectives
 
 - Distinguish between different kinds of parallel computations: multithreading within a job and job parallelisation across independent jobs.
-- Use SLURM *job arrays* to automatically submit several parallel jobs.
+- Use Slurm *job arrays* to automatically submit several parallel jobs.
 - Customise each parallel job of an array to use different input -> output.
 :::
 
@@ -40,13 +40,13 @@ Although these terms are technically different, when you see this mentioned in t
 ## Job Arrays
 
 There are several ways to parallelise jobs on a HPC.
-One of them is to use a built-in functionality in SLURM called **job arrays**.
+One of them is to use a built-in functionality in Slurm called **job arrays**.
 
 *Job arrays* are a collection of jobs that run in parallel with identical parameters.
 Any resources you request (e.g. `-c`, `--mem`, `-t`) apply to each individual task of the array.
 This means that you only need to submit one parent job, making it easier to manage and automate your analysis using a single script.
 
-Job arrays are created with the *SBATCH* option `-a START-FINISH` where *START* and *FINISH* are integers defining the range of array numbers created by SLURM.
+Job arrays are created with the *SBATCH* option `-a START-FINISH` where *START* and *FINISH* are integers defining the range of array numbers created by Slurm.
 SLURM then creates a special shell variable `$SLURM_ARRAY_TASK_ID`, which contains the array number for the task being processed.
 Later in this section we will see how we can use some tricks with this variable to automate our analysis.
 
@@ -71,7 +71,7 @@ The compute node that they run on may be variable (depending on which node was a
 ::: {.callout-note}
 You can define job array numbers in multiple ways, not just sequencially.
 
-Here are some examples taken from [SLURM's Job Array Documentation](https://slurm.schedmd.com/job_array.html#overview):
+Here are some examples taken from [Slurm's Job Array Documentation](https://slurm.schedmd.com/job_array.html#overview):
 
   | Option       | Description                                                             |
   | -----------: | :---------------------------------------------------------------------- |
@@ -167,11 +167,11 @@ Before starting this exercise make sure you are in the workshop folder (`cd ~/rd
 Previously, we used the `pi_estimator.py` script to obtain a single estimate of the number Pi.
 Since this is done using a stochastic algorithm, we may want to run it several times to get a sense of the error associated with our estimate.
 
-1. Use *Nano* to open the SLURM submission script in `job_scripts/parallel_estimate_pi.sh`.
+1. Use *Nano* to open the Slurm submission script in `job_scripts/parallel_estimate_pi.sh`.
    Adjust the `#SBATCH` options (where word "FIXME" appears), to run the job 10 times using a job array.
 2. Launch the job with `sbatch`, monitor its progress and examine the output.
 3. Bonus: combine all the output files into a single file.
-   Should you run this operation directly on the login node, or submit it as a new job to SLURM?
+   Should you run this operation directly on the login node, or submit it as a new job to Slurm?
 
 ::::: {.callout-hint}
 Note that the output of `pi_estimator.py` is now being sent to individual text files to the directory `results/pi/`.
@@ -182,7 +182,7 @@ Note that the output of `pi_estimator.py` is now being sent to individual text f
 
 In our script, we need to add `#SBATCH -a 1-10` as one of our options, so that when we submit this script to `sbatch`, it will run 10 iterations of it in parallel.
 
-Also, remember to edit SLURM's working directory with your username, at the top of the script in the `#SBATCH -D` option.
+Also, remember to edit Slurm's working directory with your username, at the top of the script in the `#SBATCH -D` option.
 
 **A2.**
 
@@ -280,15 +280,15 @@ Ideally we want to process these samples in parallel in an automated way.
 
 We have created a CSV file with three columns.
 One column contains the sample's name (which we will use for our output files) and the other two columns contain the path to the first and second pairs of the input files.
-With the information on this table, we should be able to automate our data processing using a SLURM job array.
+With the information on this table, we should be able to automate our data processing using a Slurm job array.
 
-1. Use *Nano* to open the SLURM submission script in `job_scripts/parallel_drosophila_mapping.sh`.
+1. Use *Nano* to open the Slurm submission script in `job_scripts/parallel_drosophila_mapping.sh`.
    The first few lines of the code are used to fetch parameter values from the CSV file:
    - Fix your username in `#SBATCH -D`.
    - Fix the `#SBATCH -a` option - this array should have as many jobs as we have samples in our CSV samplesheet.
    - Fix the `sed` command further down the script.
      This command intends to fetch each line from the CSV samplesheet using the `$SLURM_ARRAY_TASK_ID` variable.
-2. Launch the job with `sbatch` and monitor its progress (`squeue`), whether it runs successfully (`scontrol show job JOBID` or `seff JOBID`), and examine the SLURM output log files.
+2. Launch the job with `sbatch` and monitor its progress (`squeue`), whether it runs successfully (`scontrol show job JOBID` or `seff JOBID`), and examine the Slurm output log files.
 3. Check if you got the expected output files in the `results/drosophila/mapping` folder.
    (Note: the output files are text-based in a standard bioinformatics format called [SAM](https://en.wikipedia.org/wiki/SAM_(file_format)).)
 
@@ -352,13 +352,13 @@ To run multiple parameter combinations in parallel, the student has prepared a C
 
 Our objective is to automate running these models in parallel on the HPC.
 
-1. Use *Nano* to open the SLURM submission script in `job_scripts/parallel_turing_model.sh`.
+1. Use *Nano* to open the Slurm submission script in `job_scripts/parallel_turing_model.sh`.
    The first few lines of the code are used to fetch parameter values from the CSV file:
    - Fix your username in `#SBATCH -D`.
    - Fix the `#SBATCH -a` option - this array should have as many jobs as we have parameter combinations in our CSV file.
    - Fix the `sed` command further down the script.
      This command intends to fetch each line from the CSV parameters file, using the `$SLURM_ARRAY_TASK_ID` variable.
-2. Launch the job with `sbatch` and monitor its progress (`squeue`), whether it runs successfully (`scontrol show job JOBID` or `seff JOBID`), and examine the SLURM output log files.
+2. Launch the job with `sbatch` and monitor its progress (`squeue`), whether it runs successfully (`scontrol show job JOBID` or `seff JOBID`), and examine the Slurm output log files.
 3. Examine the output files in the `results/turing/` folder.
    You should have several PNG files.
    These cannot be easily viewed on the HPC, but you can transfer them to your computer using *Filezilla* or the command-line (`scp` or `rsync`), as will be covered in the [File Transfer](07-files.md) section.
@@ -414,11 +414,11 @@ Instead, we can move these files to our computer as will be covered in the [File
 
 - Some tools internally parallelise some of their computations, which is usually referred to as *multithreading* or *multi-core processing*.
 - When computational tasks are independent of each other, we can use job parallelisation to make them more efficient.
-- We can automatically generate parallel jobs using SLURM job arrays with the `sbatch` option `-a`.
+- We can automatically generate parallel jobs using Slurm job arrays with the `sbatch` option `-a`.
 - SLURM creates a variable called `$SLURM_ARRAY_TASK_ID`, which can be used to customise each individual job of the array.
   - For example we can obtain the input/output information from a simple configuration text file using the `sed` command combined with the SLURM variable: `sed -n "$SLURM_ARRAY_TASK_ID p"`
 
 Further resources:
 
-- [SLURM Job Array Documentation](https://slurm.schedmd.com/job_array.html)
+- [Slurm Job Array Documentation](https://slurm.schedmd.com/job_array.html)
 :::

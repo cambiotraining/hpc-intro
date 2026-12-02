@@ -1,8 +1,8 @@
 ---
-pagetitle: "HPC SLURM"
+pagetitle: "HPC Slurm"
 ---
 
-# SLURM Quick Reference Guide {.unnumbered}
+# Slurm Quick Reference Guide {.unnumbered}
 
 This page summarises the most relevant information to work with the HPC, to be used as a quick-reference guide.
 
@@ -15,7 +15,7 @@ This is used in the examples that follow:
 - partition name is `skylake`
 
 
-## SLURM Commands
+## Slurm Commands
 
 | Command | Description |
 | -: | :- |

@@ -1,5 +1,5 @@
 ---
-pagetitle: "HPC SLURM"
+pagetitle: "HPC Slurm"
 ---
 
 # Remote Work

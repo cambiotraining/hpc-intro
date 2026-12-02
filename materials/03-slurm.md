@@ -1,16 +1,16 @@
 ---
-pagetitle: "HPC SLURM"
+pagetitle: "HPC Slurm"
 ---
 
-# SLURM Scheduler
+# Slurm Scheduler
 
 ::: {.callout-tip}
 #### Learning Objectives
 
 - Describe the role of a job scheduler on a HPC cluster.
-- Submit a simple job using SLURM and recognise where the output is saved to.
+- Submit a simple job using Slurm and recognise where the output is saved to.
 - Edit job submission scripts to request non-default resources.
-- Use SLURM environment variables to customise scripts.
+- Use Slurm environment variables to customise scripts.
 - Monitor the progress of a job using commands such as `squeue` and `seff`.
 - Troubleshoot errors during and after job execution.
 :::
@@ -30,12 +30,12 @@ Based on these, the algorithm will rank each of the jobs in the queue to decide 
 Note that this priority dynamically changes all the time, as jobs are submitted or cancelled by the users, and depending on how long they have been in the queue.
 For example, a job requesting many resources may start with a low priority, but the longer it waits in the queue, the more its priority increases.
 
-In these materials we will cover a job scheduler called **SLURM**, however the way this scheduler works is very similar to other schedulers.
-The specific commands may differ, but the functionality is the same (see [this document](https://slurm.schedmd.com/rosetta.pdf) for matching commands to other job sheculers).
+In these materials we will cover a job scheduler called **Slurm**, however the way this scheduler works is very similar to other schedulers.
+The specific commands may differ, but the functionality is the same (see [this document](https://slurm.schedmd.com/rosetta.pdf) for matching commands to other job schedulers).
 
-## Submitting a Job with SLURM
+## Submitting a Job with Slurm
 
-To submit a job to SLURM, you need to include your code in a *shell script*.
+To submit a job to Slurm, you need to include your code in a *shell script*.
 Let's start with a minimal example, found in our workshop data folder "slurm".
 
 Our script is called `simple_job.sh` and contains the following code:
@@ -67,7 +67,7 @@ To submit the job to the scheduler we instead use the `sbatch` command in a very
 sbatch job_scripts/simple_job.sh
 ```
 
-In this case, we are informed that the job is submitted to the SLURM queue.
+In this case, we are informed that the job is submitted to the Slurm queue.
 We can see all our jobs in the queue with:
 
 ```bash
@@ -101,8 +101,8 @@ If you don't, `sbatch` will throw an error.
 
 ## Configuring Job Options
 
-Although the above example works, our job just ran with the default options that SLURM was configured with.
-Instead, we usually want to customise our job, by specifying options at the top of the script using the `#SBATCH` keyword, followed by the SLURM option.
+Although the above example works, our job just ran with the default options that Slurm was configured with.
+Instead, we usually want to customise our job, by specifying options at the top of the script using the `#SBATCH` keyword, followed by the Slurm option.
 
 For example, one option we may want to change in our previous script is the name of the file to where our standard output is written to.
 We can do this using the `-o` option.
@@ -120,12 +120,12 @@ hostname
 
 If we now re-run the script using `sbatch simple_job.sh`, the output goes to a file named `simple_job.log`.
 
-There are several other options we can specify when using SLURM, and we will encounter several more of them as we progress through the materials.
+There are several other options we can specify when using Slurm, and we will encounter several more of them as we progress through the materials.
 Here are some of the most common ones (anything in `<>` is user input):
 
   | Command              | Description                                                                                                                                                                                                                                    |
   | -------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-  |          `-D <path>` | *working directory* used for the job. This is the directory that SLURM will use as a reference when running the job.                                                                                                                           |
+  |          `-D <path>` | *working directory* used for the job. This is the directory that Slurm will use as a reference when running the job.                                                                                                                           |
   | `-o <path/filename>` | file where the output that would normally be printed on the console is saved in. This is defined *relative* to the working directory set above.                                                                                                |
   |          `-A <name>` | billing account. This is sometimes needed if you're using HPC servers that charge you for their use. This information should be provided by your HPC admins.                                                                                   |
   |          `-p <name>` | *partition* name. See details in the following section.                                                                                                                                                                                        |
@@ -149,7 +149,7 @@ For example, in our Cambridge HPC, the defaults you will get are:
 ### Partitions
 
 Often, HPC servers have different types of compute node setups (e.g. queues for fast jobs, or long jobs, or high-memory jobs, etc.).
-SLURM calls these "partitions" and you can use the `-p` option to choose which partition your job runs on.
+Slurm calls these "partitions" and you can use the `-p` option to choose which partition your job runs on.
 Usually, which partitions are available on your HPC should be provided by the admins.
 
 It's worth keeping in mind that partitions have separate queues, and you should always try to choose the partition that is most suited to your job.
@@ -240,7 +240,7 @@ scancel <JOBID>
 
 And to cancel all your jobs simultaneously: `scancel -u <USERNAME>` (you will not be able to cancel other people's jobs, so don't worry about it).
 
-### Exercise: Submit SLURM job
+### Exercise: Submit Slurm job
 
 ::: {.callout-exercise}
 Before starting this exercise make sure you are in the workshop folder (`cd ~/rds/hpc-work/hpc_workshop`).
@@ -262,11 +262,11 @@ If you were running this script interactively (i.e. directly from the console), 
 Instead, we use a shell script to submit this to the job scheduler.
 
 1. Edit the shell script in `job_scripts/estimate_pi.sh` by correcting your username in the working directory path (under `#SBATCH -D`).
-   Submit the job to SLURM and check its status in the queue.
+   Submit the job to Slurm and check its status in the queue.
 1. Did your job run successfully, and how long did it take to run?
 2. The number of samples used to estimate Pi can be modified using the `--nsamples` option of our script, defined in millions.
    The more samples we use, the more precise our estimate should be.
-   - Adjust your SLURM submission script to use 50 million samples (`python3 analysis_scripts/pi_estimator.py --nsamples 50`), and save the job output in `job_logs/estimate_pi_50M.log`.
+   - Adjust your Slurm submission script to use 50 million samples (`python3 analysis_scripts/pi_estimator.py --nsamples 50`), and save the job output in `job_logs/estimate_pi_50M.log`.
    - Monitor the job status with `squeue` and `seff JOBID`.
      Do you find any issues?
      How would you fix it?
@@ -278,7 +278,7 @@ Instead, we use a shell script to submit this to the job scheduler.
 ::::: {.callout-answer}
 **A1.**
 
-In the shell script we needed to correct the path specified in the `#SBATCH -D` option, which defines the working directory that SLURM will run our code from.
+In the shell script we needed to correct the path specified in the `#SBATCH -D` option, which defines the working directory that Slurm will run our code from.
 We needed to replace "FIX-YOUR-USERNAME" with our actual username.
 
 We could then submit the script using `sbatch job_scripts/estimate_pi.sh`.
@@ -302,7 +302,7 @@ If you cannot remember what the job id was, you can run `sacct` with no other op
 
 Sometimes it may happen that the "Memory Utilized" is reported as 0.00MB or a lower value than you would expect.
 That's very odd, since for sure our script must have used *some* memory to do the computation.
-The reason is that SLURM doesn't always have time to pick memory usage spikes, and so it reports a zero.
+The reason is that Slurm doesn't always have time to pick memory usage spikes, and so it reports a zero.
 This is usually not an issue with longer-running jobs.
 
 **A3.**
@@ -331,15 +331,15 @@ slurmstepd: error: Detected 1 oom_kill event in StepId=22900388.batch. Some of t
 Furthermore, if we use `seff` to get information about the job, it will show `State: OUT_OF_MEMORY (exit code 0)`.
 
 This suggests that the job required more memory than we requested.
-We can also check this by seeing what `seff` reports as "Memory Utilized" and see that it exceeded the requested 1GB (although sometimes it shows much less than that, if it ran too fast and SLURM didn't register the memory usage peak).
+We can also check this by seeing what `seff` reports as "Memory Utilized" and see that it exceeded the requested 1GB (although sometimes it shows much less than that, if it ran too fast and Slurm didn't register the memory usage peak).
 
-To correct this problem, we would need to increase the memory requested to SLURM, adding to our script, for example, `#SBATCH --mem=3G` to request 3Gb of RAM memory for the job.
+To correct this problem, we would need to increase the memory requested to Slurm, adding to our script, for example, `#SBATCH --mem=3G` to request 3Gb of RAM memory for the job.
 :::::
 :::
 
-## SLURM Environment Variables
+## Slurm Environment Variables
 
-One useful feature of SLURM jobs is the automatic creation of environment variables.
+One useful feature of Slurm jobs is the automatic creation of environment variables.
 Generally speaking, variables are a character that store a value within them, and can either be created by us, or sometimes they are automatically created by programs or available by default in our shell.
 
 ::: {.callout-note collapse=true}
@@ -381,7 +381,7 @@ One useful variable is `$SLURM_CPUS_PER_TASK`, which stores how many CPUs we req
 This means that we can use the variable to automatically set the number of CPUs for software that support multi-processing.
 We will see an example in the following exercise.
 
-Here is a table summarising some of the most useful environment variables that SLURM creates:
+Here is a table summarising some of the most useful environment variables that Slurm creates:
 
   | Variable               | Description                                                                                                |
   | ---------------------: | :--------------------------------------------------------------------------------------------------------- |
@@ -391,7 +391,7 @@ Here is a table summarising some of the most useful environment variables that S
   |    `$SLURM_SUBMIT_DIR` | The working directory defined with `-D`                                                                    |
   | `$SLURM_ARRAY_TASK_ID` | The number of the sub-job when running parallel arrays (covered in the [Job Arrays](05-arrays.md) section) |
 
-### Exercise: SLURM environment variables
+### Exercise: Slurm environment variables
 
 ::: {.callout-exercise}
 Before starting this exercise make sure you are in the workshop folder (`cd ~/rds/hpc-work/hpc_workshop`).
@@ -425,7 +425,7 @@ We can modify our submission script in the following manner, requesting 3 CPUs a
 #SBATCH --mem=9G    # RAM memory. Default: 1G
 #SBATCH -t 00:10:00 # time for the job HH:MM:SS. Default: 1 min
 
-# launch the Pi estimator script using the number of CPUs that we are requesting from SLURM
+# launch the Pi estimator script using the number of CPUs that we are requesting from Slurm
 python3 analysis_scripts/pi_estimator.py --nsamples 200 --ncpus $SLURM_CPUS_PER_TASK
 ```
 
@@ -456,7 +456,7 @@ For example, to access to 8 CPUs and 10GB of RAM for 1h on one of the compute no
 sintr -c 8 --mem=10G -p icelake -t 01:00:00 -A TRAINING-CPU
 ```
 
-You may get a message saying that SLURM is waiting to allocate your request (you go in the queue, just like any other job!).
+You may get a message saying that Slurm is waiting to allocate your request (you go in the queue, just like any other job!).
 Eventually, when you get in, you will notice that your terminal will indicate you are on a different node (different from the login node).
 You can check by running `hostname`.
 
@@ -492,5 +492,5 @@ For this reason, some HPC clusters are configured to limit the time for interact
 - Check the status of a submitted job by using `squeue --me` and `seff JOBID`.
 - To cancel a running job use `scancel JOBID`.
 
-See this [SLURM cheatsheet](https://slurm.schedmd.com/pdfs/summary.pdf) for a summary of the available commands.
+See this [Slurm cheatsheet](https://slurm.schedmd.com/pdfs/summary.pdf) for a summary of the available commands.
 :::

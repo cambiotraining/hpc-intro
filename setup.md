@@ -19,7 +19,7 @@ If you have any issues installing the software please get in touch with us befor
 If you are attending our workshop, then all the data is already provided on our training HPC.
 However, if you want to practice after the course on your HPC, you can download the data and scripts used in the exercises from the links below.
 
-Note the two versions below are very similar, some SLURM options are different depending on our training environment, but for practicing in your own HPC it won't make a difference, as you will have to change the SLURM options regardless.
+Note the two versions below are very similar, some Slurm options are different depending on our training environment, but for practicing in your own HPC it won't make a difference, as you will have to change the Slurm options regardless.
 
 ::: {.panel-tabset}
 #### Generic

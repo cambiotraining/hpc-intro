@@ -37,11 +37,11 @@ This quite a short session where the main purpose is to have everyone SSH into t
 - Although Visual Studio Code appears in the course materials page, it is **extra material** and not covered in the course.
 
 
-## Using the SLURM job scheduler
+## Using the Slurm job scheduler
 
-This is the most critical part of the course where participants learn to use SLURM in practice.
+This is the most critical part of the course where participants learn to use Slurm in practice.
 
-- Slides 24-25: there are just 2 slides to quickly introduce SLURM, then most of the session is interactive (see slide speaker notes)
+- Slides 24-25: there are just 2 slides to quickly introduce Slurm, then most of the session is interactive (see slide speaker notes)
 - You should interactively open your terminal and demonstrate things as in [chapter 5](https://cambiotraining.github.io/hpc-intro/materials/03-slurm.html).
 - The demo is insterspersed with exercises - point people to the relevant section as you go through
 - Slide 26: at the end of the demo and exercises go through this summary to wrap-up the session

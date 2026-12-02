@@ -1,4 +1,4 @@
-# Working on HPC clusters using SLURM
+# Working on HPC clusters using Slurm
 
 This repository contains the materials for the course.
 
